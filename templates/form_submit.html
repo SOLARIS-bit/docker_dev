@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Exercise App</title>
+    <!-- Using a simple CDN for styling (Bootstrap) to match the look in your screenshot -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Simple styling to match the screenshot look */
+        body { background-color: #f8f9fa; }
+        .app-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-dark text-white p-3 mb-4">
+        <div class="container">
+            <h1 class="h3">Docker Excercise</h1>
+        </div>
+    </header>
+
+    <div class="container app-container">
+
+        <!-- Web Container ID Display -->
+        <p class="mb-4"><strong>Web Container:</strong> {{ hostname }}</p>
+        
+        <!-- MESSAGE HISTORY SECTION (Updated Logic) -->
+        <div class="row">
+            <div class="col-md-12">
+                <h5 class="mt-4">Message History (Last 10)</h5>
+                {% if messages %}
+                    <ul class="list-group mb-4">
+                    <!-- Iterate over the list of message documents -->
+                    {% for post in messages %}
+                        <!-- Access the 'message' field of each post dictionary -->
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ post.message }} 
+                            <!-- Displaying the time the post was created -->
+                            <span class="badge bg-secondary rounded-pill">{{ post._id.generation_time.strftime('%H:%M:%S') }}</span>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">{{ placeholder }}</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- MESSAGE SUBMISSION FORM -->
+        <div class="row">
+            <div class="col-md-12">
+                <h5 class="mt-4">Please enter a message:</h5>
+                <!-- The form submits to the '/chat/' route -->
+                <form method="POST" action="{{ url_for('chat') }}">
+                    <div class="mb-3">
+                        <input type="text" name="message" class="form-control" placeholder="Type your message here" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- This should be empty as no JS logic is needed for this template -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  web:
+    image: kenkardashian/dockerexercise:v2 
+    ports:
+      # CHANGE THIS LINE: Map Host 5000 -> Container 4082
+      - "5000:4082"
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: mongo:4.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
